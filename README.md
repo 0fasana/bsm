@@ -1,94 +1,79 @@
-# NIFTY 50 Option Pricing & Greeks Analysis Using Black-Scholes-Merton Model
+# NIFTY 50 Option Pricing & Greeks Analysis
 
-A Python-based options analysis project exploring the Black-Scholes-Merton (BSM) model, implied volatility and option Greeks, with an application to the NIFTY 50 options market.
+A Python-based derivatives analysis project using the **Black-Scholes-Merton (BSM) model** to calculate theoretical option prices and measure options risk through the Greeks.
 
-The idea behind this project was to understand how theoretical option prices are calculated and, more importantly, how different market variables affect an option's value and risk exposure.
+The project combines a simulated RELIANCE option chain with an NSE NIFTY 50 option chain snapshot to explore how option prices respond to changes in underlying price, volatility and time to expiry.
 
-I built this notebook using Python, starting with a simulated option chain and then applying the same framework to an NSE NIFTY option chain snapshot.
+## What the Project Covers
 
-## Project Overview
+**1. RELIANCE – Simulated Option Chain**
 
-The project is divided into two parts:
+- Fetches the underlying spot price using Yahoo Finance.
+- Generates 11 simulated call options around the at-the-money strike.
+- Uses a 15-day maturity, 18% volatility and 6.5% risk-free rate.
+- Calculates theoretical option prices.
+- Estimates implied volatility using the Newton-Raphson method.
+- Analyses Delta, Gamma and Vega across strike prices.
 
-**1. Simulated Option Chain Analysis (RELIANCE)**
+**2. NIFTY 50 – Market Option Chain Analysis**
 
-- Fetches the latest available RELIANCE spot price using Yahoo Finance.
-- Generates a synthetic call option chain around the at-the-money strike.
-- Calculates theoretical option prices using the Black-Scholes-Merton model.
-- Solves for implied volatility using the Newton-Raphson method.
-- Calculates Delta, Gamma and Vega.
-- Visualises how Delta and Gamma change across different strike prices.
+- Imports an NSE option chain snapshot from the repository.
+- Analyses both call and put contracts.
+- Calculates theoretical prices using the Black-Scholes-Merton model.
+- Uses market implied volatility from the option chain data.
+- Calculates all four Greeks: Delta, Gamma, Vega and Theta.
+- Filters options within ±10% of the NIFTY spot price.
+- Visualises Greek sensitivities across different strike prices.
 
-**2. NIFTY 50 Option Chain Analysis**
+## Key Model Parameters
 
-- Reads an NSE NIFTY option chain snapshot from a CSV file.
-- Retrieves the NIFTY 50 spot price using Yahoo Finance.
-- Processes both call and put option data.
-- Calculates theoretical prices using the BSM model.
-- Estimates option Greeks using the market implied volatility available in the dataset.
-- Filters options within a 10% range around the spot price.
-- Displays analysed option data and visualises Greek sensitivities across strike prices.
-
-## Key Concepts Covered
-
-| Concept | What it measures |
-|---|---|
-| Black-Scholes-Merton | Theoretical European option pricing |
-| Implied Volatility | Volatility implied by an option's market price |
-| Delta | Sensitivity to changes in the underlying price |
-| Gamma | Sensitivity of Delta to underlying price changes |
-| Vega | Sensitivity to changes in implied volatility |
-| Theta | Daily time decay of an option's value |
-
-The model also includes separate pricing and Greek calculations for call and put options.
+| Parameter | RELIANCE Simulation | NIFTY Analysis |
+|---|---:|---:|
+| Risk-free rate | 6.50% | 6.75% |
+| Volatility | 18% | Market IV |
+| Option types | Calls | Calls & Puts |
+| Maturity | 15 days | Configured expiry |
+| Strike range | 11 strikes | ±10% of spot |
 
 ## Tools & Libraries
 
 - Python
 - Google Colab
-- NumPy
-- Pandas
+- NumPy & Pandas
 - SciPy
 - Matplotlib
 - yfinance
 
-## How to Run
+## Visual Analysis
 
-The project is designed to run in Google Colab.
+The notebook includes visualisations covering:
 
-1. Open the notebook using the link below.
-2. Run the initial setup cell to install the required libraries.
-3. Execute the notebook cells in sequence.
-4. For Part 2, upload the NIFTY option chain CSV snapshot into the Colab working directory.
+- Delta sensitivity across strike prices.
+- Gamma concentration around the underlying price.
+- Vega exposure to changes in implied volatility.
+- Theta and daily time decay for calls and puts.
 
-**Note:** The second part expects the CSV file to be named `option-chain-ED-NIFTY-15-Dec-2026 (1).csv`. The notebook uses a fixed expiry date and configured risk-free rate, so these inputs should be updated when analysing a different expiry.
+## Running the Project
 
-## Project Notebook
+1. Open the notebook in Google Colab.
+2. Run the setup cells to install the required libraries.
+3. Execute the notebook sequentially.
+4. The NIFTY option chain CSV is hosted separately in this GitHub repository and loaded by the notebook.
 
-[Open in Google Colab](https://colab.research.google.com/github/0fasana/bsm/blob/main/NIFTY_BSM_Option_Greeks_Analysis.ipynb)
-
-## What I Learned
-
-Working on this project helped me connect option pricing theory with practical market data.
-
-Some of the key takeaways were:
-
-- Understanding how theoretical option prices differ from observed market prices.
-- Seeing how Delta and Gamma behave around at-the-money strikes.
-- Understanding the relationship between implied volatility and option premiums.
-- Exploring how Theta and Vega represent different dimensions of options risk.
-- Getting more comfortable working with financial data, numerical methods and visualisation in Python.
+**[Open Notebook in Google Colab](https://colab.research.google.com/github/0fasana/bsm/blob/main/NIFTY_BSM_Option_Greeks_Analysis.ipynb)**
 
 ## Limitations
 
-This project is primarily an educational and analytical exercise.
+- The RELIANCE option chain is simulated.
+- The BSM model assumes European-style options.
+- The NIFTY analysis uses a historical option chain snapshot downloaded directly from the NSE India website. It is a point-in-time dataset, not a continuously
+  updated live feed.
+- Dividends, transaction costs and bid-ask spreads are not incorporated.
 
-- The BSM implementation assumes European-style options.
-- The model uses a constant risk-free rate and volatility for individual calculations.
-- The RELIANCE option chain is simulated, not actual exchange-traded option data.
-- The NIFTY analysis depends on the uploaded option chain snapshot and the configured model inputs.
-- Dividends, transaction costs, bid-ask spreads and early exercise features are not incorporated.
+This is an educational project and is not intended to generate trading signals.
 
-The results should not be treated as live trading signals or investment recommendations.
+---
 
-*An independent project exploring derivatives pricing, quantitative finance and market risk analysis.*
+
+
+*Derivatives | Quantitative Finance | Risk Analysis | Market Risk*
